@@ -1,0 +1,14 @@
+# Bibliothèques du projet smart-parking (Python 3.12)
+# PyTorch en version CPU :
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy>=2.0
+opencv-python>=4.10
+matplotlib>=3.8
+pandas>=2.2
+scikit-learn>=1.5
+pillow>=10.0
+lxml>=5.0
+tqdm>=4.66
+flask>=3.0
+torch>=2.5
+torchvision>=0.20

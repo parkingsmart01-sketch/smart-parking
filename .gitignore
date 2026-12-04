@@ -1,0 +1,23 @@
+# Environnement Python
+venv/
+__pycache__/
+*.pyc
+
+# Données (trop volumineuses pour Git : voir README pour les télécharger / régénérer)
+database/
+
+# Fichiers régénérables ou temporaires
+results/patches_index.csv
+models/*_test_rapide.pt
+results/*_test_rapide.*
+
+# Vidéos brutes (trop lourdes)
+*.mp4
+*.mov
+*.avi
+
+# Système / éditeur
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
