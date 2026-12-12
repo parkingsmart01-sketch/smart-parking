@@ -1,0 +1,61 @@
+horizon_min,methode,site,mae_points
+15,persistance,TOUS,3.49
+15,persistance,PUCPR,3.35
+15,persistance,UFPR04,2.13
+15,persistance,UFPR05,4.6
+15,tendance,TOUS,3.25
+15,tendance,PUCPR,2.8
+15,tendance,UFPR04,2.48
+15,tendance,UFPR05,4.24
+15,profil horaire,TOUS,18.72
+15,profil horaire,PUCPR,15.46
+15,profil horaire,UFPR04,35.26
+15,profil horaire,UFPR05,10.44
+15,profil corrigé,TOUS,2.87
+15,profil corrigé,PUCPR,2.42
+15,profil corrigé,UFPR04,2.52
+15,profil corrigé,UFPR05,3.57
+15,régression,TOUS,2.95
+15,régression,PUCPR,2.42
+15,régression,UFPR04,2.76
+15,régression,UFPR05,3.62
+30,persistance,TOUS,5.73
+30,persistance,PUCPR,6.25
+30,persistance,UFPR04,2.9
+30,persistance,UFPR05,7.18
+30,tendance,TOUS,5.26
+30,tendance,PUCPR,5.29
+30,tendance,UFPR04,3.57
+30,tendance,UFPR05,6.42
+30,profil horaire,TOUS,18.79
+30,profil horaire,PUCPR,15.81
+30,profil horaire,UFPR04,35.17
+30,profil horaire,UFPR05,10.39
+30,profil corrigé,TOUS,3.98
+30,profil corrigé,PUCPR,3.71
+30,profil corrigé,UFPR04,3.11
+30,profil corrigé,UFPR05,4.85
+30,régression,TOUS,4.23
+30,régression,PUCPR,3.86
+30,régression,UFPR04,3.73
+30,régression,UFPR05,4.95
+60,persistance,TOUS,9.37
+60,persistance,PUCPR,11.58
+60,persistance,UFPR04,3.92
+60,persistance,UFPR05,10.87
+60,tendance,TOUS,9.03
+60,tendance,PUCPR,11.0
+60,tendance,UFPR04,5.29
+60,tendance,UFPR05,9.61
+60,profil horaire,TOUS,18.69
+60,profil horaire,PUCPR,16.38
+60,profil horaire,UFPR04,34.88
+60,profil horaire,UFPR05,9.88
+60,profil corrigé,TOUS,5.22
+60,profil corrigé,PUCPR,5.68
+60,profil corrigé,UFPR04,3.42
+60,profil corrigé,UFPR05,5.99
+60,régression,TOUS,5.8
+60,régression,PUCPR,6.06
+60,régression,UFPR04,4.79
+60,régression,UFPR05,6.23
