@@ -15,8 +15,9 @@ Fonctions :
 Elle enregistre aussi son propre historique d'occupation (results/historique_app.csv).
 
 Lancement (depuis la racine du projet) :
-    python app.py
-    python app.py --heure 07:30      # heure simulée (prévision visible en soirée)
+    python app.py                                   # vidéo parking_reel (3 voitures)
+    python app.py --video parking_1voiture          # autre vidéo traitée par run_video.py
+    python app.py --video parking_vide --heure 07:30   # + heure simulée pour la prévision
 puis ouvrir http://127.0.0.1:5000 dans le navigateur.
 """
 
@@ -32,17 +33,38 @@ import numpy as np
 import pandas as pd
 from flask import Flask, Response, jsonify, render_template, request
 
+import argparse
+
 ROOT = Path(__file__).resolve().parent
-VIDEO = "parking_reel"
-PLACES_JSON = ROOT / "config" / f"{VIDEO}_places_auto.json"
+_parser = argparse.ArgumentParser(description="Application web Smart Parking")
+_parser.add_argument("--video", default="parking_reel",
+                     help="nom de la vidéo traitée par run_video.py (parking_reel, parking_1voiture, parking_vide)")
+_parser.add_argument("--heure", default=None, help='heure simulée pour la prévision, ex. "09:30"')
+ARGS, _ = _parser.parse_known_args()
+
+VIDEO = ARGS.video
+
+
+def find_places(video):
+    """Fichier des places : plan reporté depuis une autre vidéo s'il existe (marquage illisible),
+    sinon localisation automatique."""
+    for folder in (ROOT / "database" / "videos", ROOT / "config"):
+        for suffix in ("_places_plan.json", "_places_auto.json"):
+            p = folder / f"{video}{suffix}"
+            if p.exists():
+                return p
+    raise FileNotFoundError(f"Aucun fichier de places pour {video} (database/videos ou config)")
+
+
+PLACES_JSON = find_places(VIDEO)
 STATES_CSV = ROOT / "results" / f"{VIDEO}_cnn.csv"
 CAMERA_MP4 = ROOT / "results" / f"{VIDEO}_cnn.mp4"
 FORECAST_JSON = ROOT / "models" / "prevision.json"
-RESERVATIONS_JSON = ROOT / "results" / "reservations.json"
+RESERVATIONS_JSON = ROOT / "results" / f"reservations_{VIDEO}.json"   # une liste par vidéo (numéros différents)
 HISTORY_CSV = ROOT / "results" / "historique_app.csv"
 SITE_HISTORIQUE = "PUCPR"            # site PKLot utilisé comme historique
 RESERVATION_MIN = 15                 # durée d'une réservation
-DEMO_HEURE = None                    # ex. "09:30" : heure simulée pour la démonstration (None = heure réelle)
+DEMO_HEURE = ARGS.heure              # ex. "09:30" : heure simulée pour la démonstration (None = heure réelle)
 STATE_NAMES = {0: "libre", 1: "occupée", 2: "mal garée", 3: "réservée"}
 
 app = Flask(__name__)
@@ -51,6 +73,8 @@ lock = threading.Lock()
 # ----------------------------------------------------------------------------- données
 places = json.loads(PLACES_JSON.read_text(encoding="utf-8"))
 PLACES_M = places["places_metres"]
+if not STATES_CSV.exists():
+    raise FileNotFoundError(f"{STATES_CSV.name} introuvable : lancer d'abord src/run_video.py sur {VIDEO}")
 
 states_df = pd.read_csv(STATES_CSV)
 STATE_COL = "etat_lisse" if "etat_lisse" in states_df.columns else "pred"
@@ -237,10 +261,9 @@ def api_camera():
 
 
 if __name__ == "__main__":
-    import argparse
-    parser = argparse.ArgumentParser(description="Application web Smart Parking")
-    parser.add_argument("--heure", default=None, help='heure simulée pour la prévision, ex. "09:30"')
-    args = parser.parse_args()
-    DEMO_HEURE = args.heure
+    n_csv = states_df["place"].nunique()
+    if n_csv != len(PLACES_M):
+        print(f"ATTENTION : {len(PLACES_M)} places dans {PLACES_JSON.name} mais {n_csv} dans {STATES_CSV.name}")
+    print(f"Vidéo : {VIDEO}  ({len(PLACES_M)} places, fichier {PLACES_JSON.name})")
     print("Application : http://127.0.0.1:5000  (Ctrl + C pour arrêter)")
     app.run(debug=False, threaded=True)

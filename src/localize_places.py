@@ -43,32 +43,32 @@ S = 50                       # pixels par mètre dans la vue de dessus
 X_RANGE, Y_RANGE = (-6, 20), (-6, 14)
 
 
-def vertical_segments(top, valid, min_len=1.5, max_angle=8):
-    """Segments presque verticaux (séparateurs) dans la vue de dessus : (x, y_debut, y_fin)."""
+def white_mask(top, valid):
+    """Pixels du marquage : plus clairs que le sol autour (chapeau haut-de-forme), seuil d'Otsu."""
     g = cv2.cvtColor(top, cv2.COLOR_BGR2GRAY)
     g = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(g)   # image souvent surexposée
-    L = cv2.createLineSegmentDetector().detect(g)[0]
-    if L is None:
-        return []
+    th = cv2.morphologyEx(g, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (S // 2, S // 2)))
+    th[valid < 255] = 0
+    t, _ = cv2.threshold(th[valid == 255], 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    return ((th > max(20, t)) * 255).astype(np.uint8)
+
+
+def vertical_segments(top, valid, min_len=1.5, max_width=0.35):
+    """Séparateurs (traits blancs presque verticaux) dans la vue de dessus : (x, y_debut, y_fin).
+    On garde les traits blancs fins et longs : ouverture morphologique verticale du masque du
+    marquage, puis composantes connexes."""
+    m = white_mask(top, valid)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, S // 2)))
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (3, int(0.6 * S))))
+    n, lab, st, cen = cv2.connectedComponentsWithStats(m)
     segs = []
-    for x1, y1, x2, y2 in L.reshape(-1, 4):
-        dx, dy = x2 - x1, y2 - y1
-        if abs(dy) < 0.3 * S or np.degrees(np.arctan2(abs(dx), abs(dy))) > max_angle:
-            continue
-        xm, ym = int((x1 + x2) / 2), int((y1 + y2) / 2)
-        if not (0 <= ym < valid.shape[0] and 0 <= xm < valid.shape[1]) or valid[ym, xm] < 255:
-            continue
-        segs.append(((x1 + x2) / 2, min(y1, y2), max(y1, y2)))
+    for i in range(1, n):
+        x, y, w, h, area = st[i]
+        if h >= min_len * S and w <= max_width * S + 0.15 * h:   # fin (un peu incliné toléré)
+            ys, xs = np.nonzero(lab[y:y + h, x:x + w] == i)
+            segs.append((float(x + np.median(xs)), float(y), float(y + h)))
     segs.sort(key=lambda s: s[0])
-    merged = []                       # fusion des morceaux d'une même ligne
-    for s in segs:
-        for k, m in enumerate(merged):
-            if abs(m[0] - s[0]) < 0.15 * S and s[1] < m[2] + 0.6 * S and s[2] > m[1] - 0.6 * S:
-                merged[k] = ((m[0] + s[0]) / 2, min(m[1], s[1]), max(m[2], s[2]))
-                break
-        else:
-            merged.append(s)
-    return [m for m in merged if m[2] - m[1] >= min_len * S]
+    return segs
 
 
 def transverse_lines(top, valid, min_len=2.5):
