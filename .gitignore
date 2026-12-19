@@ -24,3 +24,12 @@ desktop.ini
 results/echantillon_pklot.zip
 results/echantillon_pklot.zip
 results/echantillon_pklot.zip
+results/historique_app.csv
+results/reservations*.json
+rapport/*.aux
+rapport/*.log
+rapport/*.toc
+rapport/*.lof
+rapport/*.out
+rapport/*.fls
+rapport/*.fdb_latexmk

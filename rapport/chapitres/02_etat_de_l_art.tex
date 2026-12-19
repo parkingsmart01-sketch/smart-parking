@@ -1,0 +1,26 @@
+\chapter{État de l'art}
+\label{ch:etat}
+
+\section{Localisation des places}
+
+\paragraph{Zones dessinées à la main :} La plupart des travaux, dont les jeux de données PKLot et CNRPark, utilisent des zones tracées une fois pour toutes par un opérateur. C'est simple, mais il faut tout refaire pour chaque caméra ou dès que la caméra bouge ; cette approche est exclue par notre cahier des charges.
+
+\paragraph{Détection du marquage au sol :} Les lignes de séparation peuvent être détectées par des méthodes classiques (contours de Canny, transformée de Hough, détecteur de segments LSD). Elles supposent un marquage visible, et la perspective complique le regroupement des lignes en places.
+
+\paragraph{Accumulation des positions des véhicules :} On peut aussi détecter les véhicules pendant une longue période et retenir comme places les zones où ils s'arrêtent souvent ; cela demande beaucoup de passage.
+
+\paragraph{Ce que nous retenons :} notre parking a un marquage net mais peu de passage. Nous détectons donc le marquage, sur une vue de dessus redressée par homographie où les lignes deviennent parallèles et régulièrement espacées.
+
+\section{Classification libre / occupé}
+
+\paragraph{Méthodes classiques :} Elles comparent l'image à une image du parking vide, mesurent la densité de contours dans la place ou décrivent sa texture (LBP, HOG) avant un classifieur SVM ; de Almeida et al. obtiennent ainsi de bons résultats sur PKLot. Elles sont rapides mais sensibles aux ombres et à la lumière.
+
+\paragraph{Réseaux de neurones convolutifs :} Les CNN apprennent eux-mêmes les caractéristiques utiles à partir d'exemples étiquetés. Amato et al. montrent qu'un CNN très léger (mAlexNet) classe les vignettes de places avec plus de 99\,\% de précision et reste robuste aux conditions météorologiques.
+
+\paragraph{Ce que nous retenons :} un CNN léger entraîné sur PKLot, comparé à une méthode classique simple évaluée sur les mêmes vignettes.
+
+\section{Homographie et prévision}
+
+Lorsque la scène est plane, comme le sol d'un parking, les points de l'image et leurs positions sur le sol sont liés par une homographie, matrice $3\times3$ à 8 degrés de liberté, estimée à partir d'au moins quatre correspondances de points. Elle donne une vue de dessus métrique du parking.
+
+Pour la prévision de l'occupation, les méthodes vont de la persistance (le taux futur est égal au taux actuel) aux profils horaires, aux régressions, aux modèles ARIMA et aux réseaux récurrents (LSTM). Avec un historique limité, les méthodes simples restent compétitives ; nous les comparons toujours à la persistance.

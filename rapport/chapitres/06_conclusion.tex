@@ -1,0 +1,16 @@
+\chapter*{Conclusion}
+\addcontentsline{toc}{chapter}{Conclusion}
+\markboth{Conclusion}{Conclusion}
+
+Ce projet a permis de concevoir et d'évaluer un système complet de gestion de parking par vision, de l'image de la caméra jusqu'à la réservation d'une place sur une page web. Les exigences du cahier des charges sont couvertes :
+
+\begin{itemize}
+\item \textbf{Localisation automatique :} les places sont déduites du marquage au sol sur une vue de dessus, sans aucun tracé manuel ; 12 places sur 12 sont trouvées lorsque le marquage est visible, et le plan en mètres peut être reporté d'une caméra à l'autre.
+\item \textbf{Classification :} le CNN atteint un F1-score de 0,999 sur le test PKLot, contre 0,852 pour la méthode classique de densité de contours, soit un gain de 0,147.
+\item \textbf{Homographie :} l'erreur de calibration est de 0,17 à 0,29\,m, et le plan vu de dessus est mis à jour à chaque image analysée.
+\item \textbf{Robustesse :} le CNN dépasse 0,995 de F1 sous toutes les conditions météorologiques de PKLot ; sur trois vidéos réelles filmées sous trois éclairages, le système ne manque presque aucun véhicule (rappel 0,996). Les erreurs restantes sont expliquées : places masquées par un véhicule (F1 de 0,715 à 0,937 lorsqu'elles sont écartées) et une ombre très dense.
+\item \textbf{Application web :} plan en temps réel, réservation et statistiques par heure.
+\item \textbf{Extensions :} la prévision réduit l'erreur de 31\,\% à 30 minutes par rapport à la persistance, et un véhicule garé à cheval sur deux places est détecté sur 98\,\% des images.
+\end{itemize}
+
+Ce projet nous a appris l'importance d'une évaluation honnête : séparer les données par date, comparer à une méthode de référence, tester sur des vidéos réelles et analyser les erreurs. Ces tests ont montré que la difficulté principale d'un tel système n'est pas la classification d'une place visible, presque parfaite, mais la géométrie de la scène : la hauteur de la caméra, qui provoque les occultations, et l'exposition de l'image, qui conditionne la visibilité du marquage. La prochaine étape serait d'ajouter un état « non observable » pour les places masquées et de placer la caméra plus haut.

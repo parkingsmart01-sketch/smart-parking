@@ -1,0 +1,8 @@
+\chapter*{Résumé}
+
+Ce projet présente un système de gestion de parking fondé sur la vision par ordinateur. À partir d'une caméra fixe, il localise automatiquement les places grâce au marquage au sol, observé sur une vue de dessus obtenue par homographie, puis détermine l'état de chaque place (libre, occupée ou occupée par un véhicule mal garé) avec un réseau de neurones convolutif léger entraîné sur le jeu de données public PKLot.
+
+Sur le test PKLot, séparé par date, le CNN atteint un F1-score de 0,999, contre 0,852 pour une méthode classique de densité de contours. Sur trois vidéos d'un parking réel filmées par le binôme sous trois éclairages différents, les places sont localisées sans tracé manuel (12 sur 12 lorsque le marquage est visible), le système ne manque presque aucun véhicule (rappel de 0,996) et il détecte un véhicule garé à cheval sur deux places sur 98\,\% des images. Les fausses alarmes viennent surtout des places masquées par un véhicule situé devant elles ; en écartant ces places non observables, le F1-score global passe de 0,715 à 0,937. Une prévision à court terme réduit l'erreur de 31\,\% à 30 minutes par rapport à la persistance, et une application web Flask affiche le plan en temps réel, permet de réserver une place libre et présente les statistiques d'occupation par heure.
+
+\textbf{Mots-clés :} vision par ordinateur, stationnement intelligent, CNN, PKLot, homographie, détection de marquage, occultation, prévision d'occupation, Flask.
+
