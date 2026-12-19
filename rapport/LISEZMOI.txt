@@ -1,32 +1,17 @@
-RAPPORT LaTeX - Smart Parking (Sujet 7)
+Rapport de projet - Smart Parking
+Zakaria BCHIRI et Younes ALAM - Master ISERT, FST Mohammedia, 2026-2027
 
-Ou mettre ce dossier : a la racine du projet  ->  smart-parking\rapport\
-Ainsi les figures manquantes sont prises directement dans smart-parking\results\.
+Compilation : pdflatex main.tex (deux fois), ou latexmk -pdf main.tex
+              (sur Overleaf : importer le dossier, compilateur pdfLaTeX)
 
-Taille : 24 pages en tout (garde, resume et references compris), limite demandee 15 a 25.
-
-Compiler :
-  - Overleaf : importer le ZIP (New Project > Upload Project), compilateur pdfLaTeX.
-    Sur Overleaf, ajouter dans le dossier figures/ les images de results\ listees ci-dessous.
-  - Sur le PC (MiKTeX ou TeX Live) : pdflatex main.tex (2 fois) ou latexmk -pdf main.tex
-
-Structure :
-  main.tex                  page de garde, paquets, ordre des chapitres
-  chapitres/00_resume.tex          resume + table des matieres
-  chapitres/01_problematique.tex   1. Problematique (contexte, cahier des charges)
-  chapitres/02_etat_de_l_art.tex   2. Etat de l'art (court)
-  chapitres/03_methode.tex         3. Methode (donnees comprises)
-  chapitres/04_resultats.tex       4. Resultats
+Contenu :
+  main.tex                         page de garde, mise en page, ordre des chapitres
+  chapitres/00_resume.tex          résumé
+  chapitres/01_problematique.tex   1. Problématique
+  chapitres/02_etat_de_l_art.tex   2. État de l'art
+  chapitres/03_methode.tex         3. Méthode
+  chapitres/04_resultats.tex       4. Résultats
   chapitres/05_limites.tex         5. Limites et perspectives
   chapitres/06_conclusion.tex      Conclusion
-  chapitres/references.tex         References
-  figures/                  figures deja pretes
-
-Figures a recuperer dans results\ (affichees comme cadres orange si absentes) :
-  draw_2012-09-11_15_16_58.jpg   courbes_apprentissage.png   cnn_matrices_confusion.png
-  cnn_erreurs.png                classic_etapes.png          classic_histogramme.png
-  parking_reel_demo_apercu.jpg   parking_1voiture_demo_apercu.jpg
-A ajouter dans figures\ :
-  site_web.png  (capture d'ecran du site)
-
-Les mentions orange [A completer : ...] sont a remplir puis a supprimer.
+  chapitres/references.tex         Références
+  figures/                         figures du rapport

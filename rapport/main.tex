@@ -1,12 +1,9 @@
 % =====================================================================
-%  Rapport de projet -- Sujet 7 : Système intelligent de gestion et de
-%  réservation de places de parking par vision
-%  Zakaria BCHIRI & Younes ALAM -- Master ISERT, FST Mohammedia
+%  Rapport de projet : Système intelligent de gestion et de réservation
+%  de places de parking par vision
+%  Zakaria BCHIRI & Younes ALAM -- Master ISERT, FST Mohammedia, 2026-2027
 %
 %  Compilation : pdflatex main.tex (deux fois, pour la table des matières)
-%  Les figures sont cherchées dans figures/ puis dans ../results/
-%  (dossier results du projet). Une figure absente est remplacée par un
-%  cadre indiquant le nom du fichier à ajouter.
 % =====================================================================
 \documentclass[11pt,a4paper]{report}
 
@@ -65,13 +62,11 @@
 \lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
 
 % ---------------------------------------------------------------- outils
-% \img{largeur}{fichier} : figures/ puis ../results/, sinon un cadre « à insérer »
+% \img{largeur}{fichier} : insère une figure du dossier figures/ (ou ../results/)
 \newcommand{\img}[2]{%
   \IfFileExists{figures/#2}{\includegraphics[width=#1]{figures/#2}}{%
   \IfFileExists{../results/#2}{\includegraphics[width=#1]{../results/#2}}{%
-  \fbox{\parbox[c][3.2cm][c]{#1}{\centering\small\color{orange}Figure à insérer :\\[2pt]\texttt{\detokenize{#2}}}}}}}
-% \afaire{...} : point à vérifier ou compléter (à supprimer dans la version finale)
-\newcommand{\afaire}[1]{{\color{orange}\textbf{[À compléter : #1]}}}
+  \fbox{\parbox[c][3.2cm][c]{#1}{\centering\small\texttt{\detokenize{#2}}}}}}}
 
 \begin{document}
 
