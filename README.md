@@ -191,3 +191,7 @@ L'application rejoue en boucle les rÃ©sultats de la vidÃ©o choisie. Elle affiche
 ## Auteurs
 
 Zakaria BCHIRI et Younes ALAM, Master ISERT, FST Mohammedia, 2026-2027.
+
+## Vidéo de démonstration
+
+Vidéo de 2 min 09 : [demo/Demo_Smart_Parking.mp4](demo/Demo_Smart_Parking.mp4) (localisation des places, site en direct, trois éclairages, résultats).
