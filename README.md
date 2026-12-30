@@ -192,6 +192,6 @@ L'application rejoue en boucle les r√©sultats de la vid√©o choisie. Elle affiche
 
 Zakaria BCHIRI et Younes ALAM, Master ISERT, FST Mohammedia, 2026-2027.
 
-## VidÈo de dÈmonstration
+## Vid√©o de d√©monstration
 
-VidÈo de 2 min 09 : [demo/Demo_Smart_Parking.mp4](demo/Demo_Smart_Parking.mp4) (localisation des places, site en direct, trois Èclairages, rÈsultats).
+Vid√©o de 2 min 09 : [demo/Demo_Smart_Parking.mp4](demo/Demo_Smart_Parking.mp4) (localisation des places, site en direct, trois √©clairages, r√©sultats).
