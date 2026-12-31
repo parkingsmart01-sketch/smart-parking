@@ -26,7 +26,7 @@ Le système filme un parking avec une caméra fixe et :
 | Prévision à 30 min (profil corrigé contre persistance) | erreur **−31 %** |
 | Cadence sur CPU | 21 à 24 images/s sans balayage des rangées, 2,4 à 3,1 images/s avec |
 
-Le rapport complet se trouve dans `rapport/` (LaTeX, 24 pages).
+Le rapport complet se trouve dans `rapport/Rapport_Smart_Parking.pdf`.
 
 ## Structure du dépôt
 
